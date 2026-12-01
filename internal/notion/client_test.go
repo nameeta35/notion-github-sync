@@ -32,7 +32,7 @@ func TestGetPageTreeTraversesNestedBlocksAndPaginates(t *testing.T) {
 			}
 			if r.URL.Query().Get("start_cursor") == "" {
 				rootPageCalls.Add(1)
-				fmt.Fprint(w, `{"results":[{"id":"paragraph-1","type":"paragraph","has_children":false,"paragraph":{"rich_text":[]}},{"id":"child-page","type":"child_page","has_children":true,"child_page":{"title":"Backtracking"}}],"has_more":true,"next_cursor":"cursor-2"}`)
+				fmt.Fprint(w, `{"results":[{"id":"paragraph-1","type":"paragraph","has_children":false,"paragraph":{"rich_text":[]}},{"id":"child-page","type":"child_page","has_children":false,"child_page":{"title":"Backtracking"}}],"has_more":true,"next_cursor":"cursor-2"}`)
 				return
 			}
 			if got := r.URL.Query().Get("start_cursor"); got != "cursor-2" {
