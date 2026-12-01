@@ -142,7 +142,7 @@ func (c *Client) populateChildren(ctx context.Context, parentID string, destinat
 
 	for i := range *destination {
 		block := &(*destination)[i]
-		if block.HasChildren {
+		if block.HasChildren || block.Type == "child_page" {
 			if err := c.populateChildren(ctx, block.ID, &block.Children, visited); err != nil {
 				return fmt.Errorf("traverse %s block %s: %w", block.Type, block.ID, err)
 			}
